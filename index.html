@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banner LinkedIn - Ciência da Computação</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+            padding: 20px;
+            color: #e6edf3;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .controls {
+            background: #0d1117;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid #30363d;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .input-group {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #7ee787;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #30363d;
+            background: #010409;
+            color: #e6edf3;
+            font-size: 16px;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #2f81f7;
+            box-shadow: 0 0 0 3px rgba(47, 129, 247, 0.3);
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+        
+        .btn-primary {
+            background: #2ea043;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #3fb950;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #2f81f7;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #3d8df5;
+            transform: translateY(-2px);
+        }
+        
+        .banner-container {
+            width: 100%;
+            max-width: 1128px;
+            height: 314px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin: 0 auto;
+        }
+        
+        .banner {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+            display: flex;
+            color: #e6edf3;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #30363d;
+        }
+        
+        .banner::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 90% 10%, rgba(47, 129, 247, 0.15) 0%, transparent 25%),
+                radial-gradient(circle at 10% 90%, rgba(46, 160, 67, 0.15) 0%, transparent 25%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath fill='%23ffffff' fill-opacity='0.05' d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z'%3E%3C/path%3E%3C/svg%3E");
+        }
+        
+        .banner-content {
+            position: relative;
+            z-index: 2;
+            padding: 40px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .banner-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #2f81f7, #7ee787);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(47, 129, 247, 0.3);
+        }
+        
+        .banner-subtitle {
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin-bottom: 25px;
+            color: #7ee787;
+        }
+        
+        .banner-tagline {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            line-height: 1.6;
+            color: #e6edf3;
+        }
+        
+        .profile-info {
+            margin-top: auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .profile-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #2f81f7;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .profile-link:hover {
+            color: #3d8df5;
+            transform: translateY(-2px);
+        }
+        
+        .tech-icons {
+            position: absolute;
+            right: 40px;
+            top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .tech-icon {
+            font-size: 2rem;
+            color: #7ee787;
+            transition: all 0.3s ease;
+        }
+        
+        .tech-icon:hover {
+            color: #2f81f7;
+            transform: scale(1.2);
+        }
+        
+        .binary-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            font-family: monospace;
+            font-size: 16px;
+            color: white;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .binary-digit {
+            position: absolute;
+            animation: fall 20s linear infinite;
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-100%);
+            }
+            100% {
+                transform: translateY(1000%);
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .banner-title {
+                font-size: 2.2rem;
+            }
+            
+            .banner-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .banner-tagline {
+                font-size: 1rem;
+            }
+            
+            .tech-icons {
+                right: 20px;
+                top: 20px;
+            }
+            
+            .tech-icon {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .banner-content {
+                padding: 20px;
+            }
+            
+            .banner-title {
+                font-size: 1.8rem;
+            }
+            
+            .profile-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .tech-icons {
+                position: relative;
+                right: 0;
+                top: 0;
+                flex-direction: row;
+                justify-content: center;
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="controls">
+            <div class="input-group">
+                <label for="linkedin"><i class="fab fa-linkedin"></i> URL do LinkedIn</label>
+                <input type="text" id="linkedin" placeholder="https://linkedin.com/in/seunome">
+            </div>
+            
+            <div class="input-group">
+                <label for="github"><i class="fab fa-github"></i> URL do GitHub</label>
+                <input type="text" id="github" placeholder="https://github.com/seunome">
+            </div>
+            
+            <div class="buttons">
+                <button class="btn btn-primary" onclick="updateBanner()">
+                    <i class="fas fa-sync-alt"></i> Atualizar Banner
+                </button>
+                
+                <button class="btn btn-secondary" onclick="downloadBanner()">
+                    <i class="fas fa-download"></i> Baixar Banner
+                </button>
+            </div>
+        </div>
+        
+        <div class="banner-container" id="banner">
+            <div class="banner">
+                <div class="binary-background" id="binaryBackground"></div>
+                
+                <div class="banner-content">
+                    <h1 class="banner-title">Ciência da Computação</h1>
+                    <h2 class="banner-subtitle">Transformando Ideias em Inovação Digital</h2>
+                    <p class="banner-tagline">Desenvolvendo soluções tecnológicas que impulsionam o futuro através de código, algoritmos e criatividade.</p>
+                    
+                    <div class="profile-info">
+                        <a href="#" id="linkedinLink" class="profile-link" target="_blank">
+                            <i class="fab fa-linkedin"></i>
+                            <span id="linkedinText">linkedin.com/in/seuperfil</span>
+                        </a>
+                        
+                        <a href="#" id="githubLink" class="profile-link" target="_blank">
+                            <i class="fab fa-github"></i>
+                            <span id="githubText">github.com/seuusuario</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="tech-icons">
+                    <i class="fas fa-code tech-icon"></i>
+                    <i class="fas fa-microchip tech-icon"></i>
+                    <i class="fas fa-server tech-icon"></i>
+                    <i class="fas fa-robot tech-icon"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Criar efeito de código binário caindo
+        function createBinaryEffect() {
+            const binaryBackground = document.getElementById('binaryBackground');
+            const digits = '010101101001010110100101';
+            const containerWidth = binaryBackground.offsetWidth;
+            const containerHeight = binaryBackground.offsetHeight;
+            
+            // Limpar dígitos existentes
+            binaryBackground.innerHTML = '';
+            
+            // Criar múltiplos dígitos binários
+            for (let i = 0; i < 40; i++) {
+                const digit = document.createElement('div');
+                digit.className = 'binary-digit';
+                digit.textContent = digits.charAt(Math.floor(Math.random() * digits.length));
+                digit.style.left = `${Math.random() * containerWidth}px`;
+                digit.style.animationDelay = `${Math.random() * 20}s`;
+                digit.style.animationDuration = `${15 + Math.random() * 25}s`;
+                binaryBackground.appendChild(digit);
+            }
+        }
+        
+        // Atualizar o banner com os links fornecidos
+        function updateBanner() {
+            const linkedinInput = document.getElementById('linkedin').value;
+            const githubInput = document.getElementById('github').value;
+            
+            const linkedinLink = document.getElementById('linkedinLink');
+            const githubLink = document.getElementById('githubLink');
+            
+            const linkedinText = document.getElementById('linkedinText');
+            const githubText = document.getElementById('githubText');
+            
+            if (linkedinInput) {
+                linkedinLink.href = linkedinInput;
+                // Extrair apenas o nome de usuário para exibição
+                const linkedinUser = linkedinInput.split('/').filter(part => part).pop();
+                linkedinText.textContent = `linkedin.com/in/${linkedinUser}`;
+            }
+            
+            if (githubInput) {
+                githubLink.href = githubInput;
+                // Extrair apenas o nome de usuário para exibição
+                const githubUser = githubInput.split('/').filter(part => part).pop();
+                githubText.textContent = `github.com/${githubUser}`;
+            }
+            
+            createBinaryEffect();
+            
+            // Mostrar mensagem de sucesso
+            alert('Banner atualizado com sucesso!');
+        }
+        
+        // Baixar o banner como imagem
+        function downloadBanner() {
+            const banner = document.getElementById('banner');
+            
+            html2canvas(banner, {
+                scale: 2, // Maior qualidade
+                logging: false,
+                useCORS: true,
+                backgroundColor: null
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'banner-linkedin-ciencia-computacao.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        }
+        
+        // Inicializar o efeito binário quando a página carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            createBinaryEffect();
+            
+            // Configurar links padrão
+            document.getElementById('linkedin').value = 'https://linkedin.com/in/seunome';
+            document.getElementById('github').value = 'https://github.com/seuusuario';
+            updateBanner();
+        });
+    </script>
+</body>
+</html>
